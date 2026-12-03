@@ -4,7 +4,7 @@
 **Team:** _<!-- TODO: team member names -->Team member names go here_<br>
 **Code:** [github.com/rinehartian29/Verilog-Pacman](https://github.com/rinehartian29/Verilog-Pacman) (final design in [`working/`](https://github.com/rinehartian29/Verilog-Pacman/tree/main/working))
 
-A Pac-Man-style maze game built entirely in Verilog hardware on a DE1-SoC FPGA board. There is no processor and no software: every pixel on the VGA monitor, every enemy decision and every point of score is produced by logic we wrote.
+A Pac-Man-style maze game built entirely in Verilog hardware on a Terasic DE1-SoC FPGA board. There is no processor and no software: every pixel on the VGA monitor, every enemy decision and every point of score is produced by logic we wrote.
 
 ![The maze, drawn by the hardware](https://raw.githubusercontent.com/rinehartian29/Verilog-Pacman/main/docs/images/maze_full.png)
 *The maze as the hardware draws it: 28 × 31 tiles, 300 dots, 4 power pellets, a ghost house with a pink door, and the wrap-around tunnel on the left and right. The characters are left out of this picture; see the demo video for gameplay.*
@@ -42,8 +42,12 @@ A Pac-Man-style maze game built entirely in Verilog hardware on a DE1-SoC FPGA b
 
 **▶ [Watch the demo on YouTube](https://www.youtube.com/watch?v=VIDEO_ID)**
 
-<!-- TODO: add board photos here, upload the photo to docs/images in the repo, then:  ![The game running on the board](https://raw.githubusercontent.com/rinehartian29/Verilog-Pacman/main/docs/images/board.jpg)  -->
-_Photos of the board and monitor go here._
+### On the board
+
+| | |
+|---|---|
+| ![The game running on the board, enemies spread out](https://raw.githubusercontent.com/rinehartian29/Verilog-Pacman/main/docs/images/board_gameplay_1.jpg) | ![The game running on the board, player eating dots](https://raw.githubusercontent.com/rinehartian29/Verilog-Pacman/main/docs/images/board_gameplay_2.jpg) |
+| *All four enemies have left the ghost house and are hunting the player. A power pellet blinks in the top-left corner.* | *The player clears the top corridor; the dots it has eaten are gone. The pink ghost-house door is in the middle.* |
 
 ---
 
@@ -267,6 +271,12 @@ All characters are 15 × 15 pictures in `sprite_rom`, stored at **2 bits per pix
 | 8–11 | Player, normal pose, facing up / down / left / right |
 | 12–15 | Player, squashed pose |
 | 16–19 | Player, stretched pose |
+
+![Ghost sprites: facing up, down, left, right, and scared](https://raw.githubusercontent.com/rinehartian29/Verilog-Pacman/main/docs/images/sprites_ghost.png)
+*The five enemy pictures (sel 0–4), shown in red. The same pictures are used for all four enemies; the renderer picks the colour.*
+
+![Player sprites: normal, squashed and stretched poses in each direction](https://raw.githubusercontent.com/rinehartian29/Verilog-Pacman/main/docs/images/sprites_player.png)
+*The twelve player pictures (sel 8–19): normal, squashed and stretched poses, each facing up, down, left and right.*
 
 Each row of a picture is one 30-bit constant, with a text picture of the row in its comment. The colours are not in the ROM; `renderer` turns the codes into colours, so the same enemy picture is used for all four enemies.
 
