@@ -4,7 +4,7 @@
 **Team:** _<!-- TODO: team member names -->Team member names go here_<br>
 **Code:** [github.com/rinehartian29/Verilog-Pacman](https://github.com/rinehartian29/Verilog-Pacman) (final design in [`working/`](https://github.com/rinehartian29/Verilog-Pacman/tree/main/working))
 
-A Pac-Man-style maze game built entirely in Verilog hardware on a Terasic DE1-SoC FPGA board. There is no processor and no software: every pixel on the VGA monitor, every enemy decision and every point of score is produced by logic we wrote.
+A Pac-Man-style maze game built entirely in Verilog hardware on a DE1-SoC FPGA board. There is no processor and no software: every pixel on the VGA monitor, every enemy decision and every point of score is produced by logic we wrote.
 
 ![The maze, drawn by the hardware](https://raw.githubusercontent.com/rinehartian29/Verilog-Pacman/main/docs/images/maze_full.png)
 *The maze as the hardware draws it: 28 × 31 tiles, 300 dots, 4 power pellets, a ghost house with a pink door, and the wrap-around tunnel on the left and right. The characters are left out of this picture; see the demo video for gameplay.*
